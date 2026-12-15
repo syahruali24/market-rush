@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Market Rush — Play the Market on MagicBlock ER (devnet)</title>
+  <script type="module" crossorigin src="./assets/index-D8923MtO.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D1H48Yh2.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>📈 Market Rush</h1>
+    <p class="sub">Predict UP or DOWN. MagicBlock VRF resolves the market move on an Ephemeral Rollup in milliseconds; your streak state lives delegated on the ER and commits back to Solana devnet.</p>
+    <p class="badge">Solana Blitz v11 · “Play the Market: Entertainment Finance” · devnet only · no real funds</p>
+  </header>
+
+  <section class="card" id="wallet-card">
+    <h2>Devnet burner wallet (in-page)</h2>
+    <p class="mono" id="pubkey">generating…</p>
+    <p>Balance: <b id="balance">—</b> SOL (devnet) · Player PDA: <span class="mono" id="player-pda">—</span></p>
+    <p id="fund-banner" class="warn">Checking balance…</p>
+    <div class="row">
+      <a class="btn" href="https://faucet.solana.com/" target="_blank" rel="noreferrer">Get devnet SOL (faucet)</a>
+      <button id="refresh">Refresh balance</button>
+      <button id="new-wallet">New burner wallet</button>
+    </div>
+    <p class="small">Burner key is stored only in this browser's localStorage and is for devnet testing only. Never send real funds to it.</p>
+  </section>
+
+  <section class="card">
+    <h2>Latency HUD — base layer vs Ephemeral Rollup</h2>
+    <div class="grid">
+      <div>Solana devnet RPC<br><b id="base-lat">—</b> ms · slot <span id="base-slot">—</span></div>
+      <div>MagicBlock ER (devnet-as)<br><b id="er-lat">—</b> ms · slot <span id="er-slot">—</span></div>
+    </div>
+    <button id="ping">Ping both</button>
+  </section>
+
+  <section class="card" id="game">
+    <h2>Play a round</h2>
+    <canvas id="chart" width="640" height="180"></canvas>
+    <p>Price (simulated ticker for display): <b id="price">100.00</b> · Score: <b id="score">0</b> · Streak: <b id="streak">0</b> · Rounds: <b id="rounds">0</b></p>
+    <div class="row">
+      <button id="up" class="big up">▲ Predict UP</button>
+      <button id="down" class="big down">▼ Predict DOWN</button>
+    </div>
+    <p id="result" aria-live="polite">Pick a direction. If your wallet is funded, the round is resolved by on-chain VRF on the ER; otherwise it runs in clearly-labelled practice mode.</p>
+    <div class="row">
+      <button id="setup">1 · Initialize + delegate player (base → ER)</button>
+      <button id="settle">2 · Commit + undelegate (ER → base)</button>
+    </div>
+    <p class="small">Mapping (honest): the deployed delegated VRF program stores <code>last_result</code> 1–6. Market Rush reads 1–3 as DOWN and 4–6 as UP, magnitude = distance from 3.5. See README for attribution and the path to a custom program.</p>
+  </section>
+
+  <section class="card">
+    <h2>On-chain proof (live checks)</h2>
+    <ul id="proof"></ul>
+    <h3>Transaction log</h3>
+    <ul id="txlog" class="mono small"></ul>
+  </section>
+
+  <footer class="small">Built for Solana Blitz v11. Devnet only. Practice rounds are local and are never presented as on-chain results.</footer>
+</main>
+</body>
+</html>
